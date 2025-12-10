@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kodluyoruz JavaScript Clock Assignment</title>
+
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        background: #000;
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: flex-start;
+        font-family: Cambria, Cochin, Georgia, Times, "Times New Roman", serif;
+      }
+
+      .wrapper {
+        text-align: center;
+        width: 100%;
+      }
+
+      img {
+        margin-top: 120px;
+        width: 17%;
+        max-width: 260px;
+        border-radius: 8px;
+      }
+
+      .clock {
+        margin-top: 20px;
+        color: #e98208;
+        font-size: 60px;
+        letter-spacing: 7px;
+      }
+
+      .text1 {
+        margin-top: 20px;
+        color: #e98208;
+        font-size: 50px;
+        letter-spacing: 7px;
+      }
+
+      .text2 {
+        margin: 20px 100px 0;
+        color: #e98208;
+        font-size: 40px;
+        letter-spacing: 7px;
+      }
+
+      strong {
+        font-weight: 700;
+      }
+
+      @media (max-width: 768px) {
+        img {
+          width: 40%;
+          margin-top: 60px;
+        }
+
+        .text1 {
+          font-size: 32px;
+          letter-spacing: 4px;
+          margin: 16px 16px 0;
+        }
+
+        .clock {
+          font-size: 40px;
+          letter-spacing: 4px;
+        }
+
+        .text2 {
+          font-size: 24px;
+          letter-spacing: 3px;
+          margin: 16px 24px 0;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrapper">
+      <img
+        src="https://cdn.sanity.io/images/9kdepi1d/production/65c832d202a503b15d99e628f4313782f3ef50db-300x62.png"
+        alt="Kodluyoruz Logo"
+      />
+
+      <div class="text1">
+        Hello, <strong><span id="myName"></span></strong>! Welcome!
+      </div>
+
+      <div id="myClock" class="clock"></div>
+
+      <div class="text2">
+        <span id="myDate"></span> on
+        <strong>Kodluyoruz Frontend Web Development Path</strong>, you are on
+        the 1st assignment of the JavaScript section.
+      </div>
+    </div>
+
+    <script>
+      // Ask the user for their name
+      const myName = prompt("Please enter your name:");
+
+      // Place the user's name in the span with id "myName"
+      document.getElementById("myName").innerText = myName;
+
+      function showTime() {
+        // Create a new Date object to get current date and time
+        let date = new Date();
+
+        // Get hours, minutes, and seconds
+        let h = date.getHours();
+        let m = date.getMinutes();
+        let s = date.getSeconds();
+
+        // Get day of the week (0 - 6)
+        let dayIndex = date.getDay();
+
+        // Day names in English
+        let dayNames = [
+          "Sunday",
+          "Monday",
+          "Tuesday",
+          "Wednesday",
+          "Thursday",
+          "Friday",
+          "Saturday",
+        ];
+        let dayName = dayNames[dayIndex];
+
+        // Add leading zero if needed (for example 7 -> 07)
+        h = h < 10 ? "0" + h : h;
+        m = m < 10 ? "0" + m : m;
+        s = s < 10 ? "0" + s : s;
+
+        // Format date as dd.mm.yyyy
+        let day = date.getDate();
+        let month = date.getMonth() + 1; // Months are 0-11, so add 1
+        let year = date.getFullYear();
+
+        // Add leading zero to day and month if needed
+        day = day < 10 ? "0" + day : day;
+        month = month < 10 ? "0" + month : month;
+
+        let dateStr = day + "." + month + "." + year;
+
+        // Show the date in the "myDate" span
+        document.getElementById("myDate").innerText = dateStr;
+
+        // Build the time string with the day name
+        let time = h + ":" + m + ":" + s + " " + dayName;
+
+        // Show the time in the "myClock" div
+        document.getElementById("myClock").innerText = time;
+
+        // Call showTime again after 1 second
+        setTimeout(showTime, 1000);
+      }
+
+      // Start the clock
+      showTime();
+    </script>
+  </body>
+</html>
+
+
